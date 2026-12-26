@@ -1,0 +1,25 @@
+{
+  "audit_log": {
+    "enabled": true,
+    "format": "ndjson",
+    "redaction": true
+  },
+  "mcpServers": {
+    "docs-readonly": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "agent_audit_shield.cli",
+        "mcp"
+      ],
+      "env": {
+        "PYTHONPATH": "src",
+        "AUDIT_API_TOKEN": "${AUDIT_API_TOKEN}"
+      }
+    },
+    "hosted-audit-shield": {
+      "url": "https://www.chaladshop.store/mcp/audit-shield",
+      "read_only": true
+    }
+  }
+}

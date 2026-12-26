@@ -1,0 +1,18 @@
+{
+  "name": "agent-audit-shield",
+  "version": "1.0.0",
+  "description": "Fail-closed AI secret leak scanner, MCP/agent config hardener (AAS001-AAS010), SARIF 2.1.0 + NDJSON audit exporter & 5-tool read-only stdio MCP server.",
+  "mcpServers": {
+    "agent-audit-shield": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "agent_audit_shield.cli",
+        "mcp"
+      ],
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}

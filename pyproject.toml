@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chaladshop-agent-audit-shield"
+version = "1.0.0"
+description = "Fail-closed AI secret leak scanner, MCP & agent config hardener (Claude Code, Codex, OpenClaw, Hermes, Cursor, n8n), SARIF 2.1.0 + SHA-256 NDJSON audit exporter & 5-tool read-only stdio MCP server (AAS001-AAS010). Zero runtime dependencies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+authors = [{name = "Chaladshop AI Tools", email = "hello@chaladshop.store"}]
+keywords = ["mcp", "security", "secret-scanner", "sarif", "audit-log", "claude-code", "cursor", "codex", "openclaw", "hermes", "n8n"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://www.chaladshop.store"
+Repository = "https://github.com/chaladshop/agent-audit-shield"
+Issues = "https://github.com/chaladshop/agent-audit-shield/issues"
+
+[project.scripts]
+chaladshop-agent-audit-shield = "agent_audit_shield.cli:main"
+agent-audit-shield = "agent_audit_shield.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

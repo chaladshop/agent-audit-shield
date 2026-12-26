@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "store.chaladshop.www/agent-audit-shield",
+  "title": "Agent Audit Shield — AI Secret Scanner, MCP Hardener & SARIF/NDJSON Auditor",
+  "description": "Fail-closed AI secret scanner, MCP/agent config hardener (AAS001-AAS010), redactor & SARIF/NDJSON audit exporter.",
+  "websiteUrl": "https://www.chaladshop.store",
+  "repository": {
+    "url": "https://github.com/chaladshop/agent-audit-shield",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.chaladshop.store/mcp/audit-shield"
+    }
+  ]
+}

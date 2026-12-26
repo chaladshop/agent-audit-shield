@@ -1,0 +1,37 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit, red-team security, CLI & MCP tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: Run self-test, config scan, SARIF/NDJSON export & fail-closed policy gates
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m agent_audit_shield.cli self-test
+          python -m agent_audit_shield.cli explain all
+          python -m agent_audit_shield.cli explain AAS001
+          python -m agent_audit_shield.cli scan-config examples/hardened_mcp.json --json
+          python -m agent_audit_shield.cli policy examples/hardened_mcp.json --profile soc2-aligned --json
+          if python -m agent_audit_shield.cli scan-config examples/risky_mcp.json --json; then
+            echo "ERROR: expected risky_mcp.json to fail closed"
+            exit 1
+          fi
+          python -m agent_audit_shield.cli scan-config examples/hardened_mcp.json --sarif
+          python -m agent_audit_shield.cli scan-config examples/hardened_mcp.json --ndjson
+      - name: Verify stdio MCP JSON-RPC handshake
+        env:
+          PYTHONPATH: src
+        run: |
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"1.0"}}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}\n' | python -m agent_audit_shield.cli mcp

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "agent-audit-shield": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "agent_audit_shield.cli",
+        "mcp"
+      ],
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}
